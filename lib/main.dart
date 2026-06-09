@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'shared/database/database_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+/* import 'shared/database/database_debug_test.dart'; */
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -10,7 +12,9 @@ void main() async {
   databaseFactory = databaseFactoryFfi;
 
   await DatabaseService.instance.database;
-  
+
+  /* await runDatabaseDebugTest(); */
+
   runApp(const MyApp());
 }
 
