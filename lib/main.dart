@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
+import 'shared/database/database_service.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  sqfliteFfiInit();
+
+  databaseFactory = databaseFactoryFfi;
+
+  await DatabaseService.instance.database;
+  
   runApp(const MyApp());
 }
 
