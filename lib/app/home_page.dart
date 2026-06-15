@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../features/products/presentation/pages/products_page.dart';
+import '../features/routes/presentation/pages/routes_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,18 +9,30 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menuItems = [
-      (title: 'Products', icon: Icons.inventory_2_outlined),
-      (title: 'Routes', icon: Icons.route_outlined),
-      (title: 'Strategies', icon: Icons.psychology_outlined),
+      (
+        title: 'Products',
+        icon: Icons.inventory_2_outlined,
+      ),
+      (
+        title: 'Routes',
+        icon: Icons.route_outlined,
+      ),
+      (
+        title: 'Strategies',
+        icon: Icons.psychology_outlined,
+      ),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sales Field Tracker')),
+      appBar: AppBar(
+        title: const Text('Sales Field Tracker'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: GridView.builder(
           itemCount: menuItems.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate:
+              const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             mainAxisSpacing: 16,
             crossAxisSpacing: 16,
@@ -30,25 +43,48 @@ class HomePage extends StatelessWidget {
             return Card(
               elevation: 3,
               child: InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius:
+                    BorderRadius.circular(12),
                 onTap: () {
-                  if (item.title == 'Products') {
+                  if (item.title ==
+                      'Products') {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const ProductsPage()),
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const ProductsPage(),
+                      ),
+                    );
+                  }
+
+                  if (item.title ==
+                      'Routes') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const RoutesPage(),
+                      ),
                     );
                   }
                 },
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment:
+                      MainAxisAlignment.center,
                   children: [
-                    Icon(item.icon, size: 48),
-                    const SizedBox(height: 12),
+                    Icon(
+                      item.icon,
+                      size: 48,
+                    ),
+                    const SizedBox(
+                      height: 12,
+                    ),
                     Text(
                       item.title,
                       style: const TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w600,
+                        fontWeight:
+                            FontWeight.w600,
                       ),
                     ),
                   ],
@@ -61,3 +97,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+
