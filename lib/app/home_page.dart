@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../features/products/presentation/pages/products_page.dart';
 import '../features/routes/presentation/pages/routes_page.dart';
+import '../features/strategies/presentation/pages/strategies_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -64,6 +65,17 @@ class HomePage extends StatelessWidget {
                       MaterialPageRoute(
                         builder: (_) =>
                             const RoutesPage(),
+                      ),
+                    );
+                  }
+
+                  if (item.title ==
+                      'Strategies') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const StrategiesPage(),
                       ),
                     );
                   }
