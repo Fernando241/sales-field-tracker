@@ -169,7 +169,7 @@ class _StrategiesPageState
             itemCount:
                 strategies.length,
             separatorBuilder:
-                (_, __) =>
+                (_, _) =>
                     const SizedBox(
               height: 12,
             ),

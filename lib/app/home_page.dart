@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../features/products/presentation/pages/products_page.dart';
 import '../features/routes/presentation/pages/routes_page.dart';
 import '../features/strategies/presentation/pages/strategies_page.dart';
+import '../features/daily_sessions/presentation/pages/daily_sessions_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -21,6 +22,10 @@ class HomePage extends StatelessWidget {
       (
         title: 'Strategies',
         icon: Icons.psychology_outlined,
+      ),
+      (
+        title: 'Daily Sessions',
+        icon: Icons.calendar_today_outlined,
       ),
     ];
 
@@ -79,6 +84,17 @@ class HomePage extends StatelessWidget {
                       ),
                     );
                   }
+
+                  if (item.title ==
+                      'Daily Sessions') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const DailySessionsPage(),
+                      ),
+                    );
+                  }
                 },
                 child: Column(
                   mainAxisAlignment:
@@ -109,4 +125,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-

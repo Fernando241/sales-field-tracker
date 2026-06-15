@@ -156,7 +156,7 @@ class _RoutesPageState extends State<RoutesPage> {
           return ListView.separated(
             padding: const EdgeInsets.all(16),
             itemCount: routes.length,
-            separatorBuilder: (_, __) =>
+            separatorBuilder: (_, _) =>
                 const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final route = routes[index];

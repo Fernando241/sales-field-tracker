@@ -160,7 +160,7 @@ class _ProductsPageState extends State<ProductsPage> {
                 const EdgeInsets.all(16),
             itemCount: products.length,
             separatorBuilder:
-                (_, __) =>
+                (_, _) =>
                     const SizedBox(
                       height: 12,
                     ),
