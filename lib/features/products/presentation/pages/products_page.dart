@@ -19,8 +19,7 @@ class _ProductsPageState extends State<ProductsPage> {
   void initState() {
     super.initState();
 
-    _repository =
-        AppDependencies.productRepository;
+    _repository = AppDependencies.productRepository;
   }
 
   Future<List<ProductModel>> _loadProducts() {
@@ -28,18 +27,96 @@ class _ProductsPageState extends State<ProductsPage> {
   }
 
   Future<void> _openCreateForm() async {
-    final created =
-        await Navigator.push<bool>(
+    final created = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            const ProductFormPage(),
+        builder: (_) => const ProductFormPage(),
       ),
     );
 
     if (created == true) {
       setState(() {});
     }
+  }
+
+  Future<void> _openEditForm(
+    ProductModel product,
+  ) async {
+    final updated = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProductFormPage(
+          product: product,
+        ),
+      ),
+    );
+
+    if (updated == true) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _deleteProduct(
+    ProductModel product,
+  ) async {
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (_) {
+            return AlertDialog(
+              title: const Text(
+                'Delete Product',
+              ),
+              content: Text(
+                'Are you sure you want to delete "${product.name}"?',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(
+                      context,
+                      false,
+                    );
+                  },
+                  child: const Text(
+                    'Cancel',
+                  ),
+                ),
+                FilledButton(
+                  onPressed: () {
+                    Navigator.pop(
+                      context,
+                      true,
+                    );
+                  },
+                  child: const Text(
+                    'Delete',
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+
+    if (confirmed != true) {
+      return;
+    }
+
+    await _repository.delete(product.id!);
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(
+      SnackBar(
+        content: Text(
+          '${product.name} deleted',
+        ),
+      ),
+    );
+
+    setState(() {});
   }
 
   @override
@@ -54,7 +131,8 @@ class _ProductsPageState extends State<ProductsPage> {
           if (snapshot.connectionState ==
               ConnectionState.waiting) {
             return const Center(
-              child: CircularProgressIndicator(),
+              child:
+                  CircularProgressIndicator(),
             );
           }
 
@@ -66,7 +144,8 @@ class _ProductsPageState extends State<ProductsPage> {
             );
           }
 
-          final products = snapshot.data ?? [];
+          final products =
+              snapshot.data ?? [];
 
           if (products.isEmpty) {
             return const Center(
@@ -82,14 +161,25 @@ class _ProductsPageState extends State<ProductsPage> {
             itemCount: products.length,
             separatorBuilder:
                 (_, __) =>
-                    const SizedBox(height: 12),
-            itemBuilder: (context, index) {
+                    const SizedBox(
+                      height: 12,
+                    ),
+            itemBuilder: (
+              context,
+              index,
+            ) {
               final product =
                   products[index];
 
               return Card(
                 child: ListTile(
-                  title: Text(product.name),
+                  onTap: () =>
+                      _openEditForm(
+                        product,
+                      ),
+                  title: Text(
+                    product.name,
+                  ),
                   subtitle: Column(
                     crossAxisAlignment:
                         CrossAxisAlignment
@@ -108,6 +198,30 @@ class _ProductsPageState extends State<ProductsPage> {
                       ),
                     ],
                   ),
+                  trailing: Row(
+                    mainAxisSize:
+                        MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        onPressed: () =>
+                            _openEditForm(
+                              product,
+                            ),
+                        icon: const Icon(
+                          Icons.edit,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () =>
+                            _deleteProduct(
+                              product,
+                            ),
+                        icon: const Icon(
+                          Icons.delete,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -116,8 +230,11 @@ class _ProductsPageState extends State<ProductsPage> {
       ),
       floatingActionButton:
           FloatingActionButton(
-        onPressed: _openCreateForm,
-        child: const Icon(Icons.add),
+        onPressed:
+            _openCreateForm,
+        child: const Icon(
+          Icons.add,
+        ),
       ),
     );
   }

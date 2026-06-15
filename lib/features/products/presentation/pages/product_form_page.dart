@@ -4,7 +4,12 @@ import '../../../../app/dependencies.dart';
 import '../../data/models/product_model.dart';
 
 class ProductFormPage extends StatefulWidget {
-  const ProductFormPage({super.key});
+  final ProductModel? product;
+
+  const ProductFormPage({
+    super.key,
+    this.product,
+  });
 
   @override
   State<ProductFormPage> createState() => _ProductFormPageState();
@@ -23,6 +28,25 @@ class _ProductFormPageState extends State<ProductFormPage> {
 
   bool _isSaving = false;
 
+  bool get isEditing => widget.product != null;
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.product != null) {
+      _nameController.text = widget.product!.name;
+
+      _purchasePriceController.text =
+          widget.product!.currentPurchasePrice.toString();
+
+      _salePriceController.text =
+          widget.product!.currentSalePrice.toString();
+
+      _isActive = widget.product!.isActive;
+    }
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -35,22 +59,40 @@ class _ProductFormPageState extends State<ProductFormPage> {
     try {
       final now = DateTime.now();
 
-      final product = ProductModel(
-        name: _nameController.text.trim(),
-        currentPurchasePrice: int.parse(
-          _purchasePriceController.text,
-        ),
-        currentSalePrice: int.parse(
-          _salePriceController.text,
-        ),
-        isActive: _isActive,
-        createdAt: now,
-        updatedAt: now,
-      );
+      if (isEditing) {
+        final updatedProduct = widget.product!.copyWith(
+          name: _nameController.text.trim(),
+          currentPurchasePrice: int.parse(
+            _purchasePriceController.text,
+          ),
+          currentSalePrice: int.parse(
+            _salePriceController.text,
+          ),
+          isActive: _isActive,
+          updatedAt: now,
+        );
 
-      await AppDependencies.productRepository.create(
-        product,
-      );
+        await AppDependencies.productRepository.update(
+          updatedProduct,
+        );
+      } else {
+        final product = ProductModel(
+          name: _nameController.text.trim(),
+          currentPurchasePrice: int.parse(
+            _purchasePriceController.text,
+          ),
+          currentSalePrice: int.parse(
+            _salePriceController.text,
+          ),
+          isActive: _isActive,
+          createdAt: now,
+          updatedAt: now,
+        );
+
+        await AppDependencies.productRepository.create(
+          product,
+        );
+      }
 
       if (!mounted) return;
 
@@ -77,7 +119,11 @@ class _ProductFormPageState extends State<ProductFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('New Product'),
+        title: Text(
+          isEditing
+              ? 'Edit Product'
+              : 'New Product',
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -162,7 +208,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                 child: Text(
                   _isSaving
                       ? 'Saving...'
-                      : 'Save Product',
+                      : isEditing
+                          ? 'Update Product'
+                          : 'Save Product',
                 ),
               ),
             ],
