@@ -1,14 +1,35 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/dependencies.dart';
 import '../../data/models/daily_session_model.dart';
+import 'daily_session_form_page.dart';
 
-class DailySessionDetailPage extends StatelessWidget {
+class DailySessionDetailPage extends StatefulWidget {
   final DailySession session;
 
   const DailySessionDetailPage({
     super.key,
     required this.session,
   });
+
+  @override
+  State<DailySessionDetailPage> createState() =>
+      _DailySessionDetailPageState();
+}
+
+class _DailySessionDetailPageState
+    extends State<DailySessionDetailPage> {
+  late DailySession _session;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _session = widget.session;
+  }
+
+  bool get _isOpen =>
+      _session.status == 'open';
 
   String _statusLabel(String status) {
     switch (status) {
@@ -34,6 +55,114 @@ class DailySessionDetailPage extends StatelessWidget {
       default:
         return Colors.grey;
     }
+  }
+
+  Future<void> _reloadSession() async {
+    final refreshedSession =
+        await AppDependencies
+            .dailySessionRepository
+            .getById(
+          _session.id!,
+        );
+
+    if (refreshedSession == null) {
+      return;
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _session = refreshedSession;
+    });
+  }
+
+  Future<void> _editSession() async {
+    if (!_isOpen) {
+      return;
+    }
+
+    final result =
+        await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            DailySessionFormPage(
+          session: _session,
+        ),
+      ),
+    );
+
+    if (result == true) {
+      await _reloadSession();
+    }
+  }
+
+  Future<void> _closeSession() async {
+    final confirmed =
+        await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text(
+          'Close Session',
+        ),
+        content: const Text(
+          'Once closed:\n\n'
+          '• You will not be able to edit it.\n'
+          '• You will not be able to delete it.\n'
+          '• You will not be able to register new sales attempts.\n'
+          '• You will not be able to register new expenses.\n\n'
+          'This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(
+                context,
+                false,
+              );
+            },
+            child: const Text(
+              'Cancel',
+            ),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(
+                context,
+                true,
+              );
+            },
+            child: const Text(
+              'Close Session',
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) {
+      return;
+    }
+
+    await AppDependencies
+        .dailySessionRepository
+        .changeStatus(
+      sessionId: _session.id!,
+      status: 'closed',
+    );
+
+    await _reloadSession();
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Session closed successfully.',
+        ),
+      ),
+    );
   }
 
   @override
@@ -64,7 +193,7 @@ class DailySessionDetailPage extends StatelessWidget {
                           .start,
                   children: [
                     Text(
-                      session.sessionDate,
+                      _session.sessionDate,
                       style:
                           const TextStyle(
                         fontSize: 22,
@@ -79,49 +208,88 @@ class DailySessionDetailPage extends StatelessWidget {
                     Chip(
                       label: Text(
                         _statusLabel(
-                          session.status,
+                          _session.status,
                         ),
                       ),
                       backgroundColor:
                           _statusColor(
-                        session.status,
+                        _session.status,
                       ),
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     Text(
-                      'Sales Goal: \$${session.salesGoal.toStringAsFixed(0)}',
+                      'Sales Goal: \$${_session.salesGoal.toStringAsFixed(0)}',
                     ),
                     const SizedBox(
                       height: 8,
                     ),
                     Text(
-                      'Attempts Goal: ${session.attemptsGoal}',
+                      'Attempts Goal: ${_session.attemptsGoal}',
                     ),
                   ],
                 ),
               ),
             ),
+
             const SizedBox(
               height: 24,
             ),
+
             Card(
               child: ListTile(
-                leading: const Icon(
+                leading: Icon(
                   Icons.edit,
+                  color: _isOpen
+                      ? null
+                      : Colors.grey,
                 ),
                 title: const Text(
                   'Edit Session',
                 ),
-                subtitle: const Text(
-                  'Available only while session is open',
+                subtitle: Text(
+                  _isOpen
+                      ? 'Edit this session'
+                      : 'Closed sessions cannot be edited',
                 ),
+                trailing: _isOpen
+                    ? const Icon(
+                        Icons.chevron_right,
+                      )
+                    : const Icon(
+                        Icons.lock,
+                      ),
+                enabled: _isOpen,
+                onTap:
+                    _isOpen ? _editSession : null,
               ),
             ),
+
+            if (_isOpen) ...[
+              const SizedBox(
+                height: 12,
+              ),
+              Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.lock,
+                  ),
+                  title: const Text(
+                    'Close Session',
+                  ),
+                  subtitle: const Text(
+                    'Finalize this session permanently',
+                  ),
+                  onTap: _closeSession,
+                ),
+              ),
+            ],
+
             const SizedBox(
               height: 12,
             ),
+
             Card(
               child: ListTile(
                 leading: const Icon(
@@ -135,9 +303,11 @@ class DailySessionDetailPage extends StatelessWidget {
                 ),
               ),
             ),
+
             const SizedBox(
               height: 12,
             ),
+
             Card(
               child: ListTile(
                 leading: const Icon(
@@ -151,9 +321,11 @@ class DailySessionDetailPage extends StatelessWidget {
                 ),
               ),
             ),
+
             const SizedBox(
               height: 12,
             ),
+
             Card(
               child: ListTile(
                 leading: const Icon(
