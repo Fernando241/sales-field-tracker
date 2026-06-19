@@ -12,19 +12,19 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final menuItems = [
       (
-        title: 'Products',
+        title: 'Productos',
         icon: Icons.inventory_2_outlined,
       ),
       (
-        title: 'Routes',
+        title: 'Rutas',
         icon: Icons.route_outlined,
       ),
       (
-        title: 'Strategies',
+        title: 'Estrategias',
         icon: Icons.psychology_outlined,
       ),
       (
-        title: 'Daily Sessions',
+        title: 'Jornadas',
         icon: Icons.calendar_today_outlined,
       ),
     ];
@@ -53,7 +53,7 @@ class HomePage extends StatelessWidget {
                     BorderRadius.circular(12),
                 onTap: () {
                   if (item.title ==
-                      'Products') {
+                      'Productos') {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -64,7 +64,7 @@ class HomePage extends StatelessWidget {
                   }
 
                   if (item.title ==
-                      'Routes') {
+                      'Rutas') {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -75,7 +75,7 @@ class HomePage extends StatelessWidget {
                   }
 
                   if (item.title ==
-                      'Strategies') {
+                      'Estrategias') {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -86,7 +86,7 @@ class HomePage extends StatelessWidget {
                   }
 
                   if (item.title ==
-                      'Daily Sessions') {
+                      'Jornadas') {
                     Navigator.push(
                       context,
                       MaterialPageRoute(

@@ -164,8 +164,8 @@ class _DailySessionFormPageState
       appBar: AppBar(
         title: Text(
           _isEditing
-              ? 'Edit Daily Session'
-              : 'New Daily Session',
+              ? 'Editar Jornada'
+              : 'Nueva Jornada',
         ),
       ),
       body: SingleChildScrollView(
@@ -181,7 +181,7 @@ class _DailySessionFormPageState
                 decoration:
                     const InputDecoration(
                   labelText:
-                      'Session Date',
+                      'Fecha de Jornada',
                   border:
                       OutlineInputBorder(),
                   suffixIcon:
@@ -209,7 +209,7 @@ class _DailySessionFormPageState
                 decoration:
                     const InputDecoration(
                   labelText:
-                      'Sales Goal',
+                      'Objetivo de Ventas',
                   border:
                       OutlineInputBorder(),
                 ),
@@ -231,7 +231,7 @@ class _DailySessionFormPageState
                 decoration:
                     const InputDecoration(
                   labelText:
-                      'Attempts Goal',
+                      'Objetivo de Intentos',
                   border:
                       OutlineInputBorder(),
                 ),
@@ -254,8 +254,8 @@ class _DailySessionFormPageState
                           : _save,
                   child: Text(
                     _isEditing
-                        ? 'Update'
-                        : 'Create',
+                        ? 'Actualizar'
+                        : 'Crear',
                   ),
                 ),
               ),

@@ -103,15 +103,15 @@ class _DailySessionDetailPageState
       context: context,
       builder: (_) => AlertDialog(
         title: const Text(
-          'Close Session',
+          '¿Quieres cerrar la jornada?',
         ),
         content: const Text(
-          'Once closed:\n\n'
-          '• You will not be able to edit it.\n'
-          '• You will not be able to delete it.\n'
-          '• You will not be able to register new sales attempts.\n'
-          '• You will not be able to register new expenses.\n\n'
-          'This action cannot be undone.',
+          'Una vez cerrada:\n\n'
+          '• No podrás editarla.\n'
+          '• No podrás eliminarla.\n'
+          '• No podrás registrar nuevos intentos de venta.\n'
+          '• No podrás registrar nuevos gastos.\n\n'
+          'Esta acción no se puede deshacer.',
         ),
         actions: [
           TextButton(
@@ -122,7 +122,7 @@ class _DailySessionDetailPageState
               );
             },
             child: const Text(
-              'Cancel',
+              'Cancelar',
             ),
           ),
           FilledButton(
@@ -133,7 +133,7 @@ class _DailySessionDetailPageState
               );
             },
             child: const Text(
-              'Close Session',
+              'Cerrar Jornada',
             ),
           ),
         ],
@@ -159,7 +159,7 @@ class _DailySessionDetailPageState
         .showSnackBar(
       const SnackBar(
         content: Text(
-          'Session closed successfully.',
+          'Jornada cerrada con éxito!',
         ),
       ),
     );
@@ -170,7 +170,7 @@ class _DailySessionDetailPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Daily Session',
+          'Detalle de Jornada',
         ),
       ),
       body: SingleChildScrollView(
@@ -220,13 +220,13 @@ class _DailySessionDetailPageState
                       height: 16,
                     ),
                     Text(
-                      'Sales Goal: \$${_session.salesGoal.toStringAsFixed(0)}',
+                      'Objetivo de Ventas: \$${_session.salesGoal.toStringAsFixed(0)}',
                     ),
                     const SizedBox(
                       height: 8,
                     ),
                     Text(
-                      'Attempts Goal: ${_session.attemptsGoal}',
+                      'Objetivo de Intentos: ${_session.attemptsGoal}',
                     ),
                   ],
                 ),
@@ -246,12 +246,12 @@ class _DailySessionDetailPageState
                       : Colors.grey,
                 ),
                 title: const Text(
-                  'Edit Session',
+                  'Editar Jornada',
                 ),
                 subtitle: Text(
                   _isOpen
-                      ? 'Edit this session'
-                      : 'Closed sessions cannot be edited',
+                      ? 'Editar los detalles de esta jornada'
+                      : 'Las jornadas cerradas no pueden ser editadas',
                 ),
                 trailing: _isOpen
                     ? const Icon(
@@ -276,10 +276,10 @@ class _DailySessionDetailPageState
                     Icons.lock,
                   ),
                   title: const Text(
-                    'Close Session',
+                    'Cerrar Jornada',
                   ),
                   subtitle: const Text(
-                    'Finalize this session permanently',
+                    'Finalizar esta jornada y marcarla como cerrada',
                   ),
                   onTap: _closeSession,
                 ),
@@ -296,10 +296,10 @@ class _DailySessionDetailPageState
                   Icons.point_of_sale,
                 ),
                 title: const Text(
-                  'Sales Attempts',
+                  'Intentos de Venta',
                 ),
                 subtitle: const Text(
-                  'Coming soon',
+                  'Registrar Intentos de Venta',
                 ),
               ),
             ),
@@ -314,10 +314,10 @@ class _DailySessionDetailPageState
                   Icons.receipt_long,
                 ),
                 title: const Text(
-                  'Expenses',
+                  'Gastos',
                 ),
                 subtitle: const Text(
-                  'Coming soon',
+                  'Registrar Gastos',
                 ),
               ),
             ),
@@ -332,10 +332,10 @@ class _DailySessionDetailPageState
                   Icons.analytics,
                 ),
                 title: const Text(
-                  'Summary',
+                  'Reportes',
                 ),
                 subtitle: const Text(
-                  'Coming soon',
+                  'Ver reportes de desempeño y progreso',
                 ),
               ),
             ),

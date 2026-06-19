@@ -127,8 +127,8 @@ class _DailySessionsPageState
               session.sessionDate,
             ),
             subtitle: Text(
-              'Meta ventas: \$${session.salesGoal.toStringAsFixed(0)}\n'
-              'Meta intentos: ${session.attemptsGoal}',
+              'Objetivo de ventas: \$${session.salesGoal.toStringAsFixed(0)}\n'
+              'Objetivo de intentos: ${session.attemptsGoal}',
             ),
             trailing: Chip(
               label: Text(
@@ -152,7 +152,7 @@ class _DailySessionsPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Daily Sessions',
+          'Jornadas',
         ),
       ),
       body: _isLoading
@@ -170,6 +170,7 @@ class _DailySessionsPageState
       floatingActionButton:
           FloatingActionButton(
         onPressed: _createSession,
+        tooltip: 'Nueva Jornada',
         child: const Icon(
           Icons.add,
         ),
