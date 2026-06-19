@@ -117,6 +117,22 @@ class DailySessionRepository {
   ) async {
     final db = await databaseService.database;
 
+    final currentSession =
+        await getById(session.id!);
+
+    if (currentSession == null) {
+      throw Exception(
+        'La jornada no existe.',
+      );
+    }
+
+    if (currentSession.status ==
+        'closed') {
+      throw Exception(
+        'No se puede modificar una jornada cerrada.',
+      );
+    }
+
     final existingDateSession =
         await getByDate(
       session.sessionDate,
@@ -139,6 +155,21 @@ class DailySessionRepository {
 
   Future<int> delete(int id) async {
     final db = await databaseService.database;
+
+    final session =
+        await getById(id);
+
+    if (session == null) {
+      throw Exception(
+        'La jornada no existe.',
+      );
+    }
+
+    if (session.status == 'closed') {
+      throw Exception(
+        'No se puede eliminar una jornada cerrada.',
+      );
+    }
 
     return db.delete(
       'daily_sessions',
