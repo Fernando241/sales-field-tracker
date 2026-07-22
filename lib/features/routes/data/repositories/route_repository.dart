@@ -29,6 +29,8 @@ class RouteRepository {
 
     final result = await db.query(
       'routes',
+      where: 'is_active = ?',
+      whereArgs: [1],
       orderBy: 'name ASC',
     );
 

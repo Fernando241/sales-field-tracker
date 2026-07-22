@@ -31,6 +31,8 @@ class StrategyRepository {
 
     final result = await db.query(
       'strategies',
+      where: 'is_active = ?',
+      whereArgs: [1],
       orderBy: 'name ASC',
     );
 

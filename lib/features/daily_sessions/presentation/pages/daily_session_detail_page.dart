@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/dependencies.dart';
 import '../../data/models/daily_session_model.dart';
 import 'daily_session_form_page.dart';
+import '../../../sales_attempts/presentation/pages/sales_attempts_page.dart';
 
 class DailySessionDetailPage extends StatefulWidget {
   final DailySession session;
@@ -95,6 +96,25 @@ class _DailySessionDetailPageState
     if (result == true) {
       await _reloadSession();
     }
+  }
+
+  Future<void> _registerSaleAttempt() async {
+    if (!_isOpen) {
+      return;
+    }
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SalesAttemptsPage(
+          session: _session,
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+
+    await _reloadSession();
   }
 
   Future<void> _closeSession() async {
@@ -292,15 +312,31 @@ class _DailySessionDetailPageState
 
             Card(
               child: ListTile(
-                leading: const Icon(
+                leading: Icon(
                   Icons.point_of_sale,
+                  color: _isOpen
+                      ? null
+                      : Colors.grey,
                 ),
                 title: const Text(
                   'Intentos de Venta',
                 ),
-                subtitle: const Text(
-                  'Registrar Intentos de Venta',
+                subtitle: Text(
+                  _isOpen
+                      ? 'Registrar Intentos de Venta'
+                      : 'La jornada está cerrada',
                 ),
+                trailing: _isOpen
+                    ? const Icon(
+                        Icons.chevron_right,
+                      )
+                    : const Icon(
+                        Icons.lock,
+                      ),
+                enabled: _isOpen,
+                onTap: _isOpen
+                    ? _registerSaleAttempt
+                    : null,
               ),
             ),
 

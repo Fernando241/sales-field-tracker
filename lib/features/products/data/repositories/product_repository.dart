@@ -39,6 +39,8 @@ class ProductRepository {
 
     final result = await db.query(
       'products',
+      where: 'is_active = ?',
+      whereArgs: [1],
       orderBy: 'name ASC',
     );
 
@@ -46,6 +48,8 @@ class ProductRepository {
         .map(ProductModel.fromMap)
         .toList();
   }
+
+ 
 
   Future<ProductModel?> findById(int id) async {
     final db = await databaseService.database;

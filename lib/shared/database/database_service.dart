@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'database_constants.dart';
 import 'migrations/migration_v1.dart';
+import 'migrations/migration_v2.dart';
 
 class DatabaseService {
   DatabaseService._();
@@ -31,6 +32,7 @@ class DatabaseService {
       path,
       version: DatabaseConstants.databaseVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
@@ -40,6 +42,24 @@ class DatabaseService {
   ) async {
     for (final query in MigrationV1.queries) {
       await db.execute(query);
+    }
+
+    if (version >= 2) {
+      for (final query in MigrationV2.queries) {
+        await db.execute(query);
+      }
+    }
+  }
+
+  Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      for (final query in MigrationV2.queries) {
+        await db.execute(query);
+      }
     }
   }
 }

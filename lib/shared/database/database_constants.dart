@@ -1,4 +1,4 @@
 class DatabaseConstants {
   static const String databaseName = 'sales_field_tracker.db';
-  static const int databaseVersion = 1;
+  static const int databaseVersion = 2;
 }
